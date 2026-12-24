@@ -1,0 +1,68 @@
+# Fabrique la page à partir de journal.json, puis la publie sur GitHub Pages.
+# Aucun secret, aucune clé, aucun service payant.
+name: Mettre à jour la page
+
+on:
+  push:
+    branches: [main]
+    paths: [journal.json, build.py]
+  schedule:
+    # Chaque lundi à 7 h 17, heure de Paris.
+    - cron: "17 7 * * 1"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: page
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Fabriquer index.html
+        run: python build.py
+      - name: Enregistrer index.html seulement s'il a changé
+        run: |
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "La page n'a pas changé."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mettre à jour la page de suivi"
+          git push
+      - name: Préparer les fichiers à publier
+        run: |
+          mkdir publication
+          cp -r index.html assets publication/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: publication
+
+  # Un enregistrement fait par ce robot ne relance pas GitHub Pages : la publication se fait donc ici.
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

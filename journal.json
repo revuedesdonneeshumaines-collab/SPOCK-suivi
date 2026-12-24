@@ -1,0 +1,179 @@
+{
+  "_aide": [
+    "Ce fichier contient tout le texte de suivi de la page. C'est le seul à modifier.",
+    "Nouvelle mise à jour : dans « carnet », copiez le premier bloc { ... } avec sa virgule, collez-le juste au-dessus, puis changez la date (AAAA-MM-JJ), le titre et le texte.",
+    "Haut de page : dans « presentation », le premier texte s'affiche en grand sous le logo, et les suivants sous « La vision du projet ». La date vient du carnet et l'étape actuelle vient de « etapes ». Après un nouvel essai réussi, modifiez aussi « dernier_essai_reussi ». À l'ouverture au public, modifiez « disponibilite ».",
+    "Avancement : dans « etapes » et « chantiers », l'état s'écrit « terminé », « en cours » ou « à venir ». Les barres se recalculent toutes seules.",
+    "Vidéo : dans « videos », copiez le premier bloc { ... }, collez-le juste au-dessus, vérifiez qu'une virgule suit l'accolade } du bloc collé, puis changez le titre, le texte et le lien YouTube. Annoncez-la aussi dans « carnet » pour que la date change. Jamais de fichier vidéo dans le dépôt.",
+    "Ce fichier est public : n'y écrivez ni mot de passe, ni adresse, ni chemin de fichier, ni référence interne."
+  ],
+
+  "presentation": [
+    "SPOCK est un projet d'environnement numérique personnel, développé dans le cadre de dbi-ai.tech.",
+    "Pensé pour fonctionner principalement en local sur votre ordinateur, SPOCK ambitionne de réunir vos documents, vos notes, vos projets et vos outils numériques dans un environnement intelligent et maîtrisé, grâce à une IA locale.",
+    "Au cœur de cette vision, vous découvrirez Caterina, l'assistante intelligente de SPOCK. Son rôle : vous accompagner dans vos activités, vous proposer des actions et respecter vos autorisations."
+  ],
+  "dernier_essai_reussi": "Une tâche enregistrée est retrouvée après fermeture et réouverture",
+  "disponibilite": "Pas encore ouvert au public, aucune date annoncée",
+
+  "etapes": [
+    {
+      "titre": "Définir le projet",
+      "etat": "terminé",
+      "icone": "plan",
+      "phrase": "Les objectifs, les écrans et les règles de qualité sont écrits et adoptés depuis le 28 octobre 2026."
+    },
+    {
+      "titre": "Construire les bases",
+      "etat": "en cours",
+      "icone": "fondations",
+      "phrase": "Une version d'essai s'installe, s'ouvre d'un double-clic et retrouve une tâche enregistrée, avec des données fictives."
+    },
+    {
+      "titre": "Ajouter les grandes fonctions",
+      "etat": "en cours",
+      "icone": "dialogue",
+      "phrase": "Documents et conversation : les premiers travaux ont commencé. La mémoire et la voix viendront ensuite. Aucune de ces fonctions n'est encore utilisable."
+    },
+    {
+      "titre": "Tout vérifier, puis décider",
+      "etat": "à venir",
+      "icone": "controle",
+      "phrase": "L'ensemble sera contrôlé avant toute décision de diffusion."
+    }
+  ],
+
+  "chantiers": [
+    {
+      "nom": "Prise en main et organisation",
+      "elements": [
+        { "nom": "Première démonstration acceptée", "etat": "terminé" },
+        { "nom": "Tâches, notes, rappels et projets", "etat": "en cours" },
+        { "nom": "Installation et aide", "etat": "en cours" },
+        { "nom": "Navigation et confort de lecture", "etat": "en cours" }
+      ]
+    },
+    {
+      "nom": "Enregistrement sûr et hors ligne",
+      "elements": [
+        { "nom": "Enregistrement protégé", "etat": "en cours" },
+        { "nom": "Contrôle des autorisations", "etat": "à venir" },
+        { "nom": "Accès à Internet à votre demande", "etat": "à venir" },
+        { "nom": "Diagnostic à la demande", "etat": "à venir" }
+      ]
+    },
+    {
+      "nom": "Documents et sauvegarde",
+      "elements": [
+        { "nom": "Import sans toucher aux originaux", "etat": "en cours" },
+        { "nom": "Versions et doublons", "etat": "en cours" },
+        { "nom": "Lecture et recherche", "etat": "à venir" },
+        { "nom": "Sauvegarde et restauration", "etat": "à venir" }
+      ]
+    },
+    {
+      "nom": "Caterina, l'assistante de SPOCK",
+      "elements": [
+        { "nom": "Conversation sans Internet", "etat": "en cours" },
+        { "nom": "Mémoire, toujours avec votre accord", "etat": "à venir" },
+        { "nom": "Questions sur un document", "etat": "à venir" },
+        { "nom": "Dictée et lecture à voix haute", "etat": "à venir" }
+      ]
+    },
+    {
+      "nom": "Travaux préparés avec Caterina",
+      "elements": [
+        { "nom": "Préparer un travail et l'examiner", "etat": "à venir" },
+        { "nom": "Suivre un travail et l'arrêter", "etat": "à venir" }
+      ]
+    },
+    {
+      "nom": "Contrôle final et diffusion",
+      "elements": [
+        { "nom": "Préparation du contrôle d'ensemble", "etat": "en cours" },
+        { "nom": "Version finale et décision de diffusion", "etat": "à venir" }
+      ]
+    }
+  ],
+
+  "carnet": [
+    {
+      "date": "2026-12-24",
+      "titre": "Une vidéo présente le projet",
+      "texte": "Elle explique la vision de SPOCK et les fonctions prévues. À voir en bas de page."
+    },
+    {
+      "date": "2026-12-23",
+      "titre": "Enregistrer, fermer, rouvrir, retrouver",
+      "texte": "L'essai complet a réussi deux fois de suite sur l'ordinateur de développement, avec des données fictives. Il reste à le refaire avec la version assemblée pour Windows."
+    },
+    {
+      "date": "2026-12-22",
+      "titre": "Documents et conversation en préparation",
+      "texte": "L'import de documents, le guide intégré et l'écran de conversation avec Caterina sont écrits et relus. Ils ne sont pas encore validés par des essais."
+    },
+    {
+      "date": "2026-12-14",
+      "titre": "Une nouvelle version d'essai assemblée pour Windows",
+      "texte": "Ses fichiers ont été contrôlés. Elle doit encore être essayée sur un ordinateur Windows."
+    },
+    {
+      "date": "2026-12-12",
+      "titre": "Une identité visuelle officielle",
+      "texte": "La charte fixe les logos, les couleurs et l'écriture de SPOCK et de dbi-ai.tech. Cette page l'applique."
+    },
+    {
+      "date": "2026-12-08",
+      "titre": "Une première réponse d'IA sans Internet",
+      "texte": "Une IA installée sur l'ordinateur a répondu hors connexion, lors d'un essai mené en dehors de SPOCK. Dans l'application, la conversation reste désactivée."
+    },
+    {
+      "date": "2026-12-07",
+      "titre": "Des données mieux protégées en cas d'incident",
+      "texte": "Si l'espace d'enregistrement ne s'ouvre pas au démarrage, SPOCK garde les fichiers déjà présents. Un message rappelle aussi de n'utiliser que des données fictives pendant les essais."
+    },
+    {
+      "date": "2026-11-25",
+      "titre": "Une installation guidée en français",
+      "texte": "Un assistant accompagne l'installation et annonce ce qu'il va faire avant de commencer."
+    },
+    {
+      "date": "2026-11-24",
+      "titre": "SPOCK s'ouvre d'un double-clic",
+      "texte": "La version d'essai installée démarre sans réglage et retrouve la tâche enregistrée."
+    },
+    {
+      "date": "2026-11-15",
+      "titre": "Première démonstration acceptée",
+      "texte": "Une tâche fictive enregistrée dans SPOCK est retrouvée après fermeture et redémarrage, sans connexion."
+    },
+    {
+      "date": "2026-11-04",
+      "titre": "Préparer une tâche à l'écran",
+      "texte": "L'écran permet de préparer une tâche. À ce stade, SPOCK ne l'enregistre pas encore."
+    },
+    {
+      "date": "2026-11-02",
+      "titre": "La première fenêtre de SPOCK",
+      "texte": "La fenêtre présente huit espaces de travail, dont quatre encore vides, et propose sept ambiances visuelles."
+    },
+    {
+      "date": "2026-10-28",
+      "titre": "Les règles du projet sont adoptées",
+      "texte": "Objectifs, écrans, méthode de travail et critères de qualité sont écrits et validés."
+    },
+    {
+      "date": "2026-10-16",
+      "titre": "Le cadre du projet est validé",
+      "texte": "Les premiers documents de référence sont enregistrés."
+    }
+  ],
+
+  "videos": [
+    {
+      "titre": "SPOCK : Votre environnement numérique avec une IA locale",
+      "texte": "Cette vidéo présente la vision du projet et les fonctions prévues. SPOCK n'est pas encore ouvert au public.",
+      "lien": "https://youtu.be/fp0k4w0CDJU"
+    }
+  ]
+}
