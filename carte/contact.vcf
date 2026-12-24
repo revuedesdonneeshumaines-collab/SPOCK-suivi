@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:dbi-ai.tech
+ORG:dbi-ai.tech
+X-ABShowAs:COMPANY
+EMAIL:contact.caterina@proton.me
+item1.URL:https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/
+item1.X-ABLabel:Page web
+item2.URL:https://www.youtube.com/channel/UC0nPhqNN2BM3zfQcu54yfWQ
+item2.X-ABLabel:Chaîne YouTube
+NOTE:Projet indépendant de recherche et développement.
+  Intelligence artificielle locale et souveraine.
+END:VCARD

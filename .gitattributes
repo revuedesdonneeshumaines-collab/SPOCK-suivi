@@ -1,0 +1,2 @@
+# Les fiches contact gardent leurs fins de ligne d'origine, demandées par leur norme.
+*.vcf -text

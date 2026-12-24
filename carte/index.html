@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+/* ================= ADRESSES DES DEUX BOUTONS =================
+   Pour changer une adresse, remplacez seulement le texte entre guillemets.
+   L'adresse doit être complète et commencer par https://
+   Changez-la aussi dans contact.vcf, la fiche « Ajouter aux contacts ». */
+const YOUTUBE_URL = "https://www.youtube.com/channel/UC0nPhqNN2BM3zfQcu54yfWQ";
+const WEBPAGE_URL = "https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/";
+/* ============================================================= */
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>dbi-ai.tech – Carte de visite numérique</title>
+<meta name="description" content="Intelligence artificielle locale et souveraine. Projet indépendant de recherche et développement.">
+<meta name="text-scale" content="scale">
+<meta name="theme-color" content="#0B1121">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/carte/">
+
+<!-- Aperçu affiché par la messagerie (SMS, WhatsApp...) quand le lien est envoyé. Ces adresses doivent rester complètes. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="dbi-ai.tech">
+<meta property="og:title" content="dbi-ai.tech – Carte de visite numérique">
+<meta property="og:description" content="Intelligence artificielle locale et souveraine. Projet indépendant de recherche et développement.">
+<meta property="og:url" content="https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/carte/">
+<meta property="og:image" content="https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/carte/apercu.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dbi-ai.tech, projet indépendant de recherche et développement : intelligence artificielle locale et souveraine">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+/* Couleurs relevées sur l'image de la carte. --u vaut un pixel de cette image (756 × 1344) : tout suit la largeur de la carte. */
+:root {
+  color-scheme: dark;
+  --white: #FBFEFF;
+  --cyan: #6FD4DF;
+  --sky: #7FD7E6;
+  --ice: #D5F5FE;
+  --mist: #B4C3D4;
+  --frame: #4B6480;
+  --width: 100vw;
+  --u: calc(var(--width) / 756);
+  --line: max(1px, 2.5 * var(--u));
+}
+/* Tablette et ordinateur : la carte entière tient dans la fenêtre, au format 9:16. */
+@media (min-width: 30em) {
+  :root { --width: min(100vw - 2rem, max(22.5rem, (100vh - 3rem) * 9 / 16), 32rem); }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; padding: 0; }
+svg { display: block; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+html { background: #102036; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--white);
+  font: 400 1rem/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+a, button { color: inherit; font: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.row { display: block; }
+.whole { white-space: nowrap; }
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(24 * var(--u));
+  width: 100%;
+  min-height: max(100vh, 100vw * 16 / 9);
+  min-height: max(100svh, 100vw * 16 / 9);
+  padding: calc(64 * var(--u)) calc(85 * var(--u)) calc(27 * var(--u));
+  background:
+    radial-gradient(60% 31% at 91% 13%, #163650, transparent),
+    radial-gradient(47% 33% at 8% 85%, rgb(37 113 160 / .16), transparent),
+    linear-gradient(133deg, #0B1121, #12253F 51%, #0D1223);
+}
+@media (min-width: 30em) {
+  html { background: #080D19; }
+  .card {
+    width: var(--width);
+    min-height: calc(var(--width) * 16 / 9);
+    margin-block: 1.5rem;
+    border-radius: calc(28 * var(--u));
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 1.5rem 4rem rgb(0 0 0 / .45);
+  }
+}
+.net { position: absolute; z-index: -1; stroke: #4C8DB3; stroke-width: 1.6; }
+.net-top { top: 0; right: calc(-14 * var(--u)); width: calc(351 * var(--u)); }
+.net-bottom { bottom: 0; left: calc(-14 * var(--u)); width: calc(345 * var(--u)); -webkit-mask-image: linear-gradient(90deg, #000 22%, transparent 50%); mask-image: linear-gradient(90deg, #000 22%, transparent 50%); }
+.net circle { stroke: none; }
+
+/* Ombre de la couleur du fond : elle efface le décor derrière les petites lettres. */
+.kicker, .foot { text-shadow: 0 0 2px #0E1A2D, 0 0 4px #0E1A2D, 0 0 4px #0E1A2D; }
+.kicker { color: #A9BED2; font-size: max(.75rem, 22.5 * var(--u)); letter-spacing: .026em; text-align: center; text-transform: uppercase; }
+.kicker::after {
+  content: "";
+  display: block;
+  width: calc(350 * var(--u));
+  height: calc(20 * var(--u));
+  margin: calc(1 * var(--u)) auto 0;
+  background:
+    linear-gradient(90deg, transparent, #2F6072 22%, var(--cyan) 50%, #2F6072 78%, transparent) center / 100% max(1.5px, 3 * var(--u)) no-repeat,
+    radial-gradient(40% 50%, rgb(70 175 200 / .28), transparent);
+}
+h1 { margin-block-start: calc(57 * var(--u)); }
+h1 svg { width: min(100%, 565 * var(--u)); margin-inline: auto; fill: #fff; overflow: visible; filter: drop-shadow(0 0 calc(7 * var(--u)) rgb(58 155 178 / .72)) drop-shadow(0 0 calc(13 * var(--u)) rgb(48 135 165 / .34)); }
+.subtitle, .tagline { line-height: 1.22; }
+.subtitle { margin-block-start: calc(51 * var(--u)); font-size: max(1rem, 36 * var(--u)); text-align: center; }
+.tagline { display: flex; gap: calc(15 * var(--u)); margin-block-start: calc(29 * var(--u)); color: var(--cyan); font-size: max(1rem, 35.3 * var(--u)); font-weight: 700; }
+.tagline svg { flex: none; width: calc(52 * var(--u)); height: calc(52 * var(--u)); stroke: #7FD6E3; stroke-width: 1.7; }
+
+/* Cadre du courriel, avec ses deux bords lumineux. */
+.mail {
+  position: relative;
+  border: var(--line) solid var(--frame);
+  border-radius: calc(22 * var(--u));
+  background:
+    radial-gradient(45% 45% at 50% 0, rgb(80 190 215 / .2), transparent),
+    radial-gradient(45% 45% at 50% 100%, rgb(80 190 215 / .15), transparent),
+    rgb(255 255 255 / .075);
+}
+.mail::before, .mail::after { content: ""; position: absolute; inset-inline: 14%; border-block-start: var(--line) solid transparent; background: linear-gradient(90deg, transparent, #86CBE0, transparent) border-box; }
+.mail::before { bottom: 100%; }
+.mail::after { top: 100%; }
+.address { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); min-height: max(3rem, 85 * var(--u)); padding: .375rem calc(10 * var(--u)); border-radius: calc(20 * var(--u)) calc(20 * var(--u)) 0 0; font-size: max(.9375rem, 34.5 * var(--u)); font-weight: 700; }
+.address svg { flex: none; width: calc(42 * var(--u)); stroke: url(#metal); stroke-width: 2.2; }
+.at { color: var(--sky); }
+.domain { color: var(--ice); }
+/* Deux moitiés égales, ou l'une sous l'autre si le texte est très agrandi. Le trait qui les sépare suit dans les deux cas. */
+.tools { display: flex; flex-wrap: wrap; overflow: hidden; overflow-wrap: break-word; border-block-start: 1px solid rgb(255 255 255 / .13); border-radius: 0 0 calc(20 * var(--u)) calc(20 * var(--u)); }
+.tools > * { flex: 1 1 45%; display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u)); min-height: 2.75rem; margin-block-start: -1px; padding: .375rem calc(10 * var(--u)); border: 0 solid rgb(255 255 255 / .13); border-block-start-width: 1px; border-end-start-radius: calc(20 * var(--u)); background: none; color: var(--ice); font-size: max(.8125rem, 24 * var(--u)); line-height: 1.2; text-align: start; }
+.tools > * + * { margin-inline-start: -1px; border-inline-start-width: 1px; border-radius: 0 0 calc(20 * var(--u)); }
+.tools svg, .share svg { flex: none; width: max(1.125rem, 32 * var(--u)); stroke: var(--sky); stroke-width: 1.6; }
+.address:focus-visible, .tools > :focus-visible { outline-offset: -4px; }
+
+.heading { display: flex; align-items: center; gap: calc(17 * var(--u)); }
+.heading svg { flex: none; width: calc(41 * var(--u)); stroke: url(#metal); stroke-width: 1.8; }
+h2 { font-size: max(1rem, 27 * var(--u)); line-height: 1.2; text-transform: uppercase; }
+.hint { color: var(--mist); font-size: max(.8125rem, 21 * var(--u)); }
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16 * var(--u));
+  min-height: max(2.75rem, 94 * var(--u));
+  margin-block-start: calc(18 * var(--u));
+  padding: .375rem calc(30 * var(--u));
+  border: var(--line) solid #516D86;
+  border-radius: 6rem;
+  background: linear-gradient(rgb(205 225 255 / .2), rgb(205 225 255 / .15));
+  font-size: max(1rem, 30 * var(--u));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.pill svg { flex: none; width: calc(46 * var(--u)); }
+#web svg { stroke: #78C7DE; stroke-width: 1.5; }
+.share { align-self: center; display: flex; align-items: center; gap: calc(12 * var(--u)); min-height: 2.75rem; padding: .375rem calc(44 * var(--u)); border: var(--line) solid var(--frame); border-radius: 6rem; background: none; color: var(--ice); font-size: max(.9375rem, 26 * var(--u)); }
+
+.foot { margin-inline: calc(-45 * var(--u)); color: #AFBFCF; font-size: max(.75rem, 20.7 * var(--u)); text-align: center; text-wrap: balance; }
+.foot::before { content: ""; display: block; height: var(--line); margin: 0 calc(45 * var(--u)) calc(18 * var(--u)); background: linear-gradient(90deg, transparent, #527B94, transparent); }
+.stamp { width: fit-content; margin: calc(13 * var(--u)) auto 0; padding: calc(7 * var(--u)) calc(17 * var(--u)); border: var(--line) solid #3F5873; border-radius: 6rem; background: rgb(255 255 255 / .06); color: #F6FDFF; }
+
+.pill, .share, .address, .tools > * { transition: background-color .15s, border-color .15s; }
+@media (hover: hover) {
+  .pill:hover, .share:hover { border-color: var(--sky); }
+  .address:hover, .tools > :hover, .share:hover { background-color: rgb(255 255 255 / .07); }
+}
+.pill:active, .share:active { border-color: var(--sky); background-color: rgb(127 215 230 / .22); }
+.address:active, .tools > :active { background-color: rgb(127 215 230 / .22); }
+
+/* Thèmes à contraste élevé de Windows : le nom et les icônes prennent la couleur du texte choisie par la personne. */
+@media (forced-colors: active) {
+  .card { background: Canvas; }
+  .net { visibility: hidden; }
+  h1 svg { fill: CanvasText; filter: none; }
+  .tagline svg, .address svg, .tools svg, .heading svg, #web svg, .share svg { stroke: currentColor; }
+}
+
+/* Message bref après une copie. Il reste lisible par les lecteurs d'écran. */
+.toast { position: fixed; z-index: 1; inset-block-end: max(1rem, env(safe-area-inset-bottom)); left: 50%; width: max-content; max-width: calc(100% - 2rem); padding: .75rem 1.125rem; border-radius: .75rem; background: var(--ice); color: #0B1121; font-weight: 700; text-align: center; pointer-events: none; transform: translateX(-50%); transition: opacity .15s; }
+.toast.stays { pointer-events: auto; }
+.toast:empty { opacity: 0; transition: none; }
+</style>
+<noscript><style>.needs-script { display: none !important; }</style></noscript>
+</head>
+<!-- ontouchstart : sans cet attribut vide, un iPhone n'affiche pas la réaction des boutons au toucher. -->
+<body ontouchstart="">
+<main class="card">
+  <svg class="net net-top" viewBox="405 0 351 445" aria-hidden="true">
+    <defs>
+      <radialGradient id="halo"><stop stop-color="#3FA3C6" stop-opacity=".42"/><stop offset="1" stop-color="#3FA3C6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="metal" gradientUnits="objectBoundingBox" x2="0" y2="1"><stop stop-color="#7FE0E9"/><stop offset="1" stop-color="#7C9FC6"/></linearGradient>
+    </defs>
+    <path stroke-opacity=".46" d="M558.5 55.5 544 0M558.5 55.5 587 0M558.5 55.5 670 90 594 158 558.5 55.5M670 90 646 0M670 90 755 0M670 90 709.5 205 697 280.5M670 90 756 122.5M670 90 756 148M709.5 205 756 129M709.5 205 756 233M697 280.5 756 242M697 280.5 756 320M697 280.5 756 444.5"/>
+    <path stroke-opacity=".28" d="M427 40 411 0M427 40 474 0M427 40 558.5 55.5M493.5 133 594 158M670 90 633 204M697 280.5 659 325"/>
+    <path stroke-opacity=".14" d="M427 40 493.5 133 427 149M493.5 133 474 165M517 165 507 133 634 43M670 90 604 0M594 158 697 280.5 548.5 254.5 594 158M548.5 254.5 507 288M697 280.5 756 200M697 280.5 706 369 756 394"/>
+    <g fill="url(#halo)"><circle cx="558.5" cy="55.5" r="17"/><circle cx="670" cy="90" r="25"/><circle cx="594" cy="158" r="13"/><circle cx="709.5" cy="205" r="20"/><circle cx="697" cy="280.5" r="16"/></g>
+    <g fill="#2C6987"><circle cx="427" cy="40" r="5.7" fill="#1F4663"/><circle cx="558.5" cy="55.5" r="6.5" fill="#285E7D"/><circle cx="670" cy="90" r="8.8" fill="#2F7594"/><circle cx="493.5" cy="133" r="5.5" fill="#214967"/><circle cx="594" cy="158" r="6.5"/><circle cx="709.5" cy="205" r="6.8" fill="#3083A0"/><circle cx="697" cy="280.5" r="6.5"/><circle cx="548.5" cy="254.5" r="5.5" fill="#1E4862"/></g>
+  </svg>
+  <svg class="net net-bottom" viewBox="0 905 345 439" aria-hidden="true">
+    <path stroke-opacity=".46" d="M57 1079 0 910M57 1079 0 1041M57 1079 0 1112 46 1141.5 57 1079M46 1141.5 72 1285M46 1141.5 0 1223M72 1285 0 1204M72 1285 0 1227.5M72 1285 0 1344M72 1285 107.5 1344"/>
+    <path stroke-opacity=".28" d="M57 1079 176 1137M46 1141.5 176 1190"/>
+    <path stroke-opacity=".14" d="M0 955 51 981 52 1064M57 1079 0 1156M72 1285 145 1344"/>
+    <g fill="url(#halo)"><circle cx="57" cy="1079" r="15"/><circle cx="46" cy="1141.5" r="20"/><circle cx="72" cy="1285" r="25"/></g>
+    <g fill="#2C6987"><circle cx="57" cy="1079" r="6.8" fill="#255C7D"/><circle cx="46" cy="1141.5" r="7" fill="#2D7697"/><circle cx="72" cy="1285" r="8.8"/></g>
+  </svg>
+
+  <header>
+    <p class="kicker">Carte de visite numérique</p>
+    <h1><svg viewBox="0 0 565.1 78.4" role="img" aria-label="dbi-ai.tech"><path fill-rule="evenodd" d="M60.7 0.1V56.7C60.7 70.81 53.11 78.4 39 78.4H26.05C9.41 78.4 0.05 69.04 0.05 52.4V49.45C0.05 32.81 9.41 23.45 26.05 23.45H48.55V0.1ZM48.55 34.5H26.45C17.63 34.5 12.45 39.68 12.45 48.5V53.35C12.45 62.17 17.63 67.35 26.45 67.35H36.35C44.4 67.35 48.55 63.2 48.55 55.15ZM75.14 0.1H87.41V23.45H109.65C126.29 23.45 135.65 32.81 135.65 49.45V52.4C135.65 69.04 126.29 78.4 109.65 78.4H96.84C82.73 78.4 75.14 70.81 75.14 56.7ZM87.41 34.5V55.15C87.41 63.2 91.56 67.35 99.61 67.35H109.05C117.87 67.35 123.05 62.17 123.05 53.35V48.5C123.05 39.68 117.87 34.5 109.05 34.5ZM147.55 2.8H159.66V15.7H147.55ZM147.55 23.6H159.66V78.4H147.55ZM170.77 40.55H205.66V51.54H170.77ZM218.36 23.45H250.98C263.92 23.45 270.88 30.41 270.88 43.35V68.6C270.88 74.48 266.08 78.4 258.88 78.4H231.4C221.66 78.4 214.6 71.51 214.6 62C214.6 52.49 221.66 45.6 231.4 45.6H258.8V41.9C258.8 37.83 255.47 34.5 251.4 34.5H218.36ZM258.8 54.46H233.2C230 54.46 226.8 57.66 226.8 60.86V60.95C226.8 64.15 230 67.35 233.2 67.35H255.8C257.3 67.35 258.8 66.25 258.8 65.15ZM285.16 2.8H297.53V15.7H285.16ZM285.16 23.6H297.53V78.4H285.16ZM311.37 63.47H324.53V78.4H311.37ZM339.3 10.1H351.63V23.55H366.74V34.55H351.63V61.95C351.63 65.03 354.15 67.55 357.23 67.55H366.74V78.4H357.3C344.7 78.4 339.3 73 339.3 60.4V34.55H331.53V23.55H339.3ZM388.03 55.92H405.7H416.3C426.51 55.92 432.5 49.93 432.5 39.72V39.65C432.5 29.93 426.02 23.45 416.3 23.45H395C383.24 23.45 375.4 31.29 375.4 43.05V58.8C375.4 70.56 383.24 78.4 395 78.4H429.6V67.35H396.23C391.06 67.35 388.03 64.32 388.03 59.15ZM388.03 46.89V40.8C388.03 37.65 391.53 34.5 395.03 34.5H413.7C417.54 34.5 420.1 37.06 420.1 40.9V41.29C420.1 44.2 417.6 46.89 414.9 46.89ZM494.9 23.45V34.5H468.42C459.6 34.5 454.42 39.68 454.42 48.5V53.35C454.42 62.17 459.6 67.35 468.42 67.35H494.9V78.4H467.75C451.11 78.4 441.75 69.04 441.75 52.4V49.45C441.75 32.81 451.11 23.45 467.75 23.45ZM506.8 0H519.1V23.45H543.25C556.33 23.45 565.05 32.17 565.05 45.25V78.4H552.8V48.5C552.8 39.26 548.04 34.5 538.8 34.5H519.1V78.4H506.8Z"/></svg></h1>
+    <p class="subtitle">Projet indépendant de recherche <span class="row">et développement</span></p>
+    <p class="tagline">
+      <svg viewBox="4 5 53.6 53.6" aria-hidden="true"><rect x="17.5" y="18.3" width="26.6" height="26.6" rx="4.5"/><path d="M23.6 8.8a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M43.2 8.8a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M10.6 21a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M56.2 21a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M10.6 42a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M56.2 42a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M23.6 54a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M43.2 54a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0M22.2 11.2 24 14.2V18M39.4 11.2 37.6 14.2V18M30.8 10.5V18M22.2 51.6 24 48.6V45M39.4 51.6 37.6 48.6V45M30.8 52.5V45M10.2 22.5 12.8 25.2H17M51.4 22.5 48.8 25.2H45M7.5 31.6H17M54.1 31.6H45M10.2 40.5 12.8 38H17M51.4 40.5 48.8 38H45M23.3 37.8 28.2 25.6 33.1 37.8M25 33.9H31.4M37.7 25.6V37.8"/></svg>
+      <span>Intelligence artificielle locale <span class="row">et souveraine</span></span>
+    </p>
+  </header>
+
+  <div class="mail">
+    <a class="address" href="mailto:contact.caterina@proton.me" target="_blank" rel="noopener noreferrer" aria-label="Écrire à contact.caterina@proton.me">
+      <svg viewBox="0 0 42 32" aria-hidden="true"><rect x="1.5" y="1.5" width="39" height="29" rx="4"/><path d="M3 3.2 18.7 17.4a3.5 3.5 0 0 0 4.6 0L39 3.2M15.8 15 3.3 28.7M26.2 15 38.7 28.7"/></svg>
+      <span id="email">contact.caterina<wbr><span class="at">@</span><span class="domain">proton.me</span></span>
+    </a>
+    <div class="tools">
+      <button class="needs-script" type="button" id="copy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2h-8A2.5 2.5 0 0 0 3 5.5v8a2 2 0 0 0 2 2h.5"/></svg>
+        <span>Copier <span class="whole">l’e-mail</span></span>
+      </button>
+      <a href="contact.vcf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7.5" r="4"/><path d="M3 20.5c0-4 3-6.5 7-6.5 1.5 0 2.8.3 4 1M18 14.5v6M15 17.5h6"/></svg>
+        <span>Ajouter aux <span class="row">contacts (.vcf)</span></span>
+      </a>
+    </div>
+  </div>
+
+  <section>
+    <div class="heading">
+      <svg viewBox="4 3 38 51" aria-hidden="true"><path d="M10.8 23.5a10.8 10.8 0 1 1 15.6-2.6M12.9 18.5a5.9 5.9 0 1 1 11.5 0M21.6 25.2c2.4-1.6 5.6-.4 5.6 2.8v5M27.2 27c2.4-1.6 5.8-.6 5.8 2.6V34M33 28.8c3-1.2 6.4.2 6.4 3.6v9.1c0 6.9-4.4 11.3-11 11.3h-3.8c-4 0-7-1.8-9.2-5L7 36.6c-2.4-3 1.4-6.4 4.4-3.8l4.9 4.8v-21a2.65 2.65 0 0 1 5.3 0v15.6"/></svg>
+      <div>
+        <h2>Accès aux contenus</h2>
+        <p class="hint">Touchez ou cliquez <span class="whole">ci-dessous</span></p>
+      </div>
+    </div>
+    <!-- Ces deux liens prennent les adresses écrites en haut du fichier. Les adresses écrites ici ne servent que si JavaScript est coupé : changez-les aussi. -->
+    <a class="pill" id="youtube" href="https://www.youtube.com/channel/UC0nPhqNN2BM3zfQcu54yfWQ" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 3 24 18" aria-hidden="true"><path fill="red" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+      <span>Chaîne YouTube<span class="unseen"> (nouvel onglet)</span></span>
+    </a>
+    <a class="pill" id="web" href="https://revuedesdonneeshumaines-collab.github.io/SPOCK-suivi/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2c-6 5.5-6 14.5 0 20M12 2c6 5.5 6 14.5 0 20M12 2v20M2 12h20M3.8 6.7c5 2.2 11.4 2.2 16.4 0M3.8 17.3c5-2.2 11.4-2.2 16.4 0"/></svg>
+      <span>Page web<span class="unseen"> (nouvel onglet)</span></span>
+    </a>
+  </section>
+
+  <button class="share needs-script" type="button" id="share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="m8.5 10.6 7-4.1M8.5 13.4l7 4.1"/></svg>
+    <span>Partager</span>
+  </button>
+
+  <footer class="foot">
+    <p>Utilisez les boutons pour découvrir les contenus en ligne.</p>
+    <p class="stamp">dbi-ai.tech • Recherche &amp; Développement IA</p>
+  </footer>
+</main>
+<p class="toast" id="toast" role="status"></p>
+
+<script>
+const byId = id => document.getElementById(id);
+byId("youtube").href = YOUTUBE_URL;
+byId("web").href = WEBPAGE_URL;
+
+let toastTimer;
+function announce(message, stays = false) {
+  const toast = byId("toast");
+  clearTimeout(toastTimer);
+  toast.textContent = "";
+  toast.classList.toggle("stays", stays);
+  // Ce court délai permet aux lecteurs d'écran d'annoncer aussi un message répété.
+  toastTimer = setTimeout(() => {
+    toast.textContent = message;
+    if (!stays) toastTimer = setTimeout(() => { toast.textContent = ""; }, 4000);
+  }, 100);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Navigateurs anciens, ou intégrés à une autre application : on passe par une zone de texte invisible.
+    const button = document.activeElement;
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.readOnly = true;
+    area.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+    document.body.append(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    area.remove();
+    button?.focus({ preventScroll: true });
+    return copied;
+  }
+}
+
+async function copyWithMessage(text, success) {
+  const copied = await copyText(text);
+  // En cas d'échec, le texte reste affiché pour être recopié à la main.
+  announce(copied ? success : `La copie n’a pas fonctionné. À recopier\u00a0: ${text}`, !copied);
+}
+
+byId("copy").addEventListener("click", () => copyWithMessage(byId("email").textContent, "E-mail copié"));
+
+byId("share").addEventListener("click", async () => {
+  const url = document.querySelector("link[rel=canonical]").href;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return; // partage annulé par la personne
+    }
+  }
+  copyWithMessage(url, "Lien de la carte copié");
+});
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
-# Fabrique la page à partir de journal.json, puis la publie sur GitHub Pages.
+# Fabrique la page à partir de journal.json, puis la publie sur GitHub Pages avec la carte de visite (dossier carte).
 # Aucun secret, aucune clé, aucun service payant.
 name: Mettre à jour la page
 
 on:
   push:
     branches: [main]
-    paths: [journal.json, build.py]
+    paths: [journal.json, build.py, "carte/**"]
   schedule:
     # Chaque lundi à 7 h 17, heure de Paris.
     - cron: "17 7 * * 1"
@@ -47,7 +47,7 @@ jobs:
       - name: Préparer les fichiers à publier
         run: |
           mkdir publication
-          cp -r index.html assets publication/
+          cp -r index.html assets carte publication/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: publication
